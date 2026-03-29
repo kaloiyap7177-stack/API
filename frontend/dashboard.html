@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Dashboard</title>
+  <meta name="description" content="TaskFlow dashboard — manage, create, and track all your tasks in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- ── Sidebar ──────────────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+    <div class="sidebar-brand">
+      <span class="brand-icon-sm" aria-hidden="true">✦</span>
+      <span class="brand-name-sm">TaskFlow</span>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a href="#" class="nav-item active" id="nav-all" data-filter="all">
+        <span class="nav-icon" aria-hidden="true">📋</span> All Tasks
+      </a>
+      <a href="#" class="nav-item" id="nav-pending" data-filter="pending">
+        <span class="nav-icon" aria-hidden="true">⏳</span> Pending
+      </a>
+      <a href="#" class="nav-item" id="nav-in-progress" data-filter="in_progress">
+        <span class="nav-icon" aria-hidden="true">🔄</span> In Progress
+      </a>
+      <a href="#" class="nav-item" id="nav-completed" data-filter="completed">
+        <span class="nav-icon" aria-hidden="true">✅</span> Completed
+      </a>
+      <a href="#" class="nav-item" id="nav-cancelled" data-filter="cancelled">
+        <span class="nav-icon" aria-hidden="true">🚫</span> Cancelled
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip" id="user-chip">
+        <div class="user-avatar" id="user-avatar" aria-hidden="true">?</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebar-username">Loading…</span>
+          <span class="user-role badge" id="sidebar-role">—</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="logout-btn" title="Sign out">
+        🔓 Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main content ──────────────────────────────────────────────────── -->
+  <div class="main-wrapper">
+
+    <!-- Top bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button class="btn-menu" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+        <div>
+          <h2 class="page-title" id="page-title">All Tasks</h2>
+          <p class="page-subtitle" id="page-subtitle">Showing all your tasks</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="task-search"
+            class="search-input"
+            placeholder="Search tasks…"
+            aria-label="Search tasks"
+          />
+        </div>
+        <button class="btn btn-primary" id="open-create-modal" aria-haspopup="dialog">
+          + New Task
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats bar -->
+    <section class="stats-bar" aria-label="Task statistics">
+      <div class="stat-card" id="stat-total">
+        <span class="stat-number" id="stat-total-num">—</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card stat-pending" id="stat-pending">
+        <span class="stat-number" id="stat-pending-num">—</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card stat-progress" id="stat-progress">
+        <span class="stat-number" id="stat-progress-num">—</span>
+        <span class="stat-label">In Progress</span>
+      </div>
+      <div class="stat-card stat-done" id="stat-done">
+        <span class="stat-number" id="stat-done-num">—</span>
+        <span class="stat-label">Completed</span>
+      </div>
+    </section>
+
+    <!-- Task grid -->
+    <main class="task-area" id="main-content">
+      <!-- Priority filter chips -->
+      <div class="filter-chips" role="group" aria-label="Filter by priority">
+        <button class="chip chip-active" data-priority="all" id="chip-all">All Priorities</button>
+        <button class="chip chip-low"    data-priority="low"    id="chip-low">Low</button>
+        <button class="chip chip-medium" data-priority="medium" id="chip-medium">Medium</button>
+        <button class="chip chip-high"   data-priority="high"   id="chip-high">High</button>
+        <button class="chip chip-urgent" data-priority="urgent" id="chip-urgent">🔥 Urgent</button>
+      </div>
+
+      <!-- Task list -->
+      <div class="task-grid" id="task-grid" role="list" aria-live="polite" aria-label="Task list">
+        <!-- Tasks rendered here by JS -->
+        <div class="loading-state" id="loading-state" aria-label="Loading tasks">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading tasks…</p>
+        </div>
+        <div class="empty-state hidden" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">📭</div>
+          <h3>No tasks found</h3>
+          <p>Create your first task to get started!</p>
+          <button class="btn btn-primary" id="empty-create-btn">+ New Task</button>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination" aria-label="Pagination"></div>
+    </main>
+  </div>
+
+  <!-- ── Create / Edit Task Modal ──────────────────────────────────────── -->
+  <div class="modal-overlay hidden" id="task-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal" id="task-modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">New Task</h3>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <div id="modal-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+      <form class="form" id="task-form" novalidate>
+        <input type="hidden" id="task-id" value="" />
+
+        <div class="form-group">
+          <label class="form-label" for="task-title">Title <span class="required">*</span></label>
+          <input
+            type="text"
+            id="task-title"
+            name="title"
+            class="form-input"
+            placeholder="What needs to be done?"
+            required
+          />
+          <span class="field-error" id="task-title-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="task-description">Description</label>
+          <textarea
+            id="task-description"
+            name="description"
+            class="form-input form-textarea"
+            placeholder="Add more details…"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="task-status">Status</label>
+            <select id="task-status" name="status" class="form-input form-select">
+              <option value="pending">Pending</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="task-priority">Priority</label>
+            <select id="task-priority" name="priority" class="form-input form-select">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">🔥 Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="task-due-date">Due Date</label>
+          <input
+            type="date"
+            id="task-due-date"
+            name="due_date"
+            class="form-input"
+          />
+          <span class="field-error" id="task-due-date-error"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="task-submit-btn">
+            <span class="btn-text">Create Task</span>
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Delete Confirm Modal ───────────────────────────────────────────── -->
+  <div class="modal-overlay hidden" id="delete-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal modal--sm" id="delete-modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="delete-modal-title">Delete Task</h3>
+        <button class="modal-close" id="delete-modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete <strong id="delete-task-name"></strong>?</p>
+        <p class="text-muted">This action cannot be undone.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="delete-cancel">Cancel</button>
+        <button class="btn btn-danger" id="delete-confirm-btn">
+          <span class="btn-text">Delete</span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tasks.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initDashboard();
+    });
+  </script>
+</body>
+</html>

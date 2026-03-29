@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Create Account</title>
+  <meta name="description" content="Create a free TaskFlow account and start managing your tasks today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="auth-container" id="main-content">
+    <div class="brand" role="banner">
+      <div class="brand-icon" aria-hidden="true">✦</div>
+      <h1 class="brand-name">TaskFlow</h1>
+      <p class="brand-tagline">Join thousands of productive teams</p>
+    </div>
+
+    <div class="card auth-card auth-card--wide" role="main">
+      <div class="card-header">
+        <h2 class="card-title">Create your account</h2>
+        <p class="card-subtitle">It's free and takes less than a minute</p>
+      </div>
+
+      <div id="register-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+      <form id="register-form" class="form" novalidate>
+        <!-- Row: first name + last name -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="reg-first-name">First Name</label>
+            <input
+              type="text"
+              id="reg-first-name"
+              name="first_name"
+              class="form-input"
+              placeholder="John"
+              autocomplete="given-name"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-last-name">Last Name</label>
+            <input
+              type="text"
+              id="reg-last-name"
+              name="last_name"
+              class="form-input"
+              placeholder="Doe"
+              autocomplete="family-name"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-username">Username <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">👤</span>
+            <input
+              type="text"
+              id="reg-username"
+              name="username"
+              class="form-input"
+              placeholder="Choose a unique username"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <span class="field-error" id="reg-username-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email address <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">✉️</span>
+            <input
+              type="email"
+              id="reg-email"
+              name="email"
+              class="form-input"
+              placeholder="john@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <span class="field-error" id="reg-email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">🔒</span>
+            <input
+              type="password"
+              id="reg-password"
+              name="password"
+              class="form-input"
+              placeholder="At least 8 characters"
+              autocomplete="new-password"
+              required
+            />
+            <button type="button" class="btn-eye" id="reg-toggle-password" aria-label="Toggle password">👁</button>
+          </div>
+          <div class="password-strength" id="password-strength-bar" aria-hidden="true">
+            <div class="strength-fill" id="strength-fill"></div>
+          </div>
+          <span class="field-error" id="reg-password-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password2">Confirm Password <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">🔒</span>
+            <input
+              type="password"
+              id="reg-password2"
+              name="password2"
+              class="form-input"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+          <span class="field-error" id="reg-password2-error"></span>
+        </div>
+
+        <button
+          type="submit"
+          id="register-submit-btn"
+          class="btn btn-primary btn-full"
+        >
+          <span class="btn-text">Create Account</span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="index.html" class="link" id="go-to-login">Sign in</a>
+      </p>
+    </div>
+
+    <p class="auth-footer">
+      &copy; 2024 TaskFlow &bull;
+      <a href="http://127.0.0.1:8000/swagger/" target="_blank" rel="noopener" class="link">API Docs</a>
+    </p>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('access_token')) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+      initRegisterPage();
+    });
+  </script>
+</body>
+</html>

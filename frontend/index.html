@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Sign In</title>
+  <meta name="description" content="Sign in to TaskFlow — the modern task management platform with role-based access control." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+
+  <!-- Animated background blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="auth-container" id="main-content">
+    <!-- Brand -->
+    <div class="brand" role="banner">
+      <div class="brand-icon" aria-hidden="true">✦</div>
+      <h1 class="brand-name">TaskFlow</h1>
+      <p class="brand-tagline">Manage tasks. Ship faster.</p>
+    </div>
+
+    <!-- Login card -->
+    <div class="card auth-card" role="main">
+      <div class="card-header">
+        <h2 class="card-title">Welcome back</h2>
+        <p class="card-subtitle">Sign in to your account to continue</p>
+      </div>
+
+      <!-- Alert box -->
+      <div id="login-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+      <form id="login-form" class="form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-username">Username</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">👤</span>
+            <input
+              type="text"
+              id="login-username"
+              name="username"
+              class="form-input"
+              placeholder="Enter your username"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <span class="field-error" id="login-username-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">🔒</span>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              class="form-input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              class="btn-eye"
+              id="login-toggle-password"
+              aria-label="Toggle password visibility"
+            >👁</button>
+          </div>
+          <span class="field-error" id="login-password-error"></span>
+        </div>
+
+        <button
+          type="submit"
+          id="login-submit-btn"
+          class="btn btn-primary btn-full"
+        >
+          <span class="btn-text">Sign In</span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="register.html" class="link" id="go-to-register">Create one</a>
+      </p>
+    </div>
+
+    <p class="auth-footer">
+      &copy; 2024 TaskFlow &bull;
+      <a href="http://127.0.0.1:8000/swagger/" target="_blank" rel="noopener" class="link">API Docs</a>
+    </p>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Init login page
+    document.addEventListener('DOMContentLoaded', () => {
+      // Redirect if already logged in
+      if (localStorage.getItem('access_token')) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+      initLoginPage();
+    });
+  </script>
+</body>
+</html>
